@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixtape para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Noto+Serif:ital@0;1&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f4f3df;--tinta:#1f322c;--azul:#2f4d66;--cinta:#bcc6dd;--lila:#c9b8d8;--nota:#f0e6c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema) repeating-linear-gradient(transparent 0 5px,#0000000a 5px 6px);color:var(--tinta);font:16px Roboto,sans-serif}
+main{max-width:440px;margin:auto;padding:32px 24px 60px}
+h1,.serif{font-family:'Noto Serif',serif;font-weight:400}
+h1{font-size:44px;margin:4px 0 22px;overflow-wrap:anywhere}
+.de{color:var(--azul)}
+#cassette svg{width:100%;display:block;filter:drop-shadow(0 8px 10px #0003)}
+.rueda{transform-box:fill-box;transform-origin:center}
+.on .rueda{animation:g 3s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.temas{display:flex;flex-wrap:wrap;gap:8px}
+input[type=color]{height:44px;padding:4px}
+select{width:100%;font-size:16px;padding:10px;margin-top:4px;border-radius:8px}
+ol{list-style:none;padding:0;margin:26px 0;border-top:1px solid #0002}
+li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #0002}
+.n{font:italic 26px 'Noto Serif',serif;color:var(--azul)}
+.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.t small{display:block;color:#66736d;margin-top:3px}
+button{font:500 15px Roboto,sans-serif;cursor:pointer;border:1px solid var(--azul);border-radius:30px;background:transparent;color:var(--tinta);padding:12px 20px}
+button.lleno{background:var(--azul);color:#fff}
+.play{width:52px;height:52px;padding:0;flex:none}
+#video{aspect-ratio:16/9;margin-bottom:20px}
+#video iframe{width:100%;height:100%;border:0;border-radius:8px}
+.nota{background:var(--nota);padding:24px;transform:rotate(-.7deg);font:italic 20px 'Noto Serif',serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#editor{margin-top:36px}
+label{display:block;margin:10px 0;font-size:14px}
+input,textarea{width:100%;font:16px Roboto,sans-serif;padding:10px;margin-top:4px;border:1px solid #0003;border-radius:8px;background:#fffdf2;color:var(--tinta)}
+fieldset{border:1px solid #0002;border-radius:12px;margin:16px 0}
+.dos{display:flex;gap:10px}.dos label{flex:1}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+#aviso{min-height:20px;color:var(--azul)}
+@media(prefers-reduced-motion:reduce){.on .rueda{animation:none}}
+#corazon{position:fixed;left:18px;bottom:18px;width:60px;height:60px;padding:0;border:0;background:#6b3f4d;color:#f4a6c3;font-size:28px;box-shadow:0 4px 14px #0004}
+dialog{width:220px;max-height:calc(100dvh - 100px);margin:auto auto 88px 18px;padding:12px;border:0;border-radius:16px;background:var(--crema);color:var(--tinta);text-align:center;box-shadow:0 8px 24px #0004}
+dialog::backdrop{background:transparent}
+dialog p{margin:0;font-size:14px}
+dialog button{padding:7px 12px;font-size:13px;margin:0 3px}
+.raspa{position:relative;aspect-ratio:4/5;margin:8px 0}
+.raspa img,.raspa canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.raspa canvas{touch-action:none;cursor:pointer}
+#contador{text-align:center;font:italic 18px 'Noto Serif',serif;color:var(--azul)}
+.dedica{display:block;margin-top:6px;font:italic 15px 'Noto Serif',serif;color:var(--azul)}
+#sobre{position:fixed;inset:0;z-index:5;background:var(--crema);overflow:auto;display:flex;padding:24px;text-align:center}
+#sobre[hidden]{display:none}
+#sobre>div{margin:auto;width:min(100%,360px)}
+#abrir{display:block;width:100%;padding:0;border:0;border-radius:8px}
+#abrir svg{width:100%;display:block;filter:drop-shadow(0 8px 10px #0003)}
+#hoja{background:#fffdf2;padding:26px;margin-bottom:18px;border-radius:6px;box-shadow:0 6px 18px #0002;font:17px/1.6 'Noto Serif',serif;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+#sobre{--s2:color-mix(in srgb,var(--s1),#7a3045 14%);background:radial-gradient(circle at 50% 35%,#fffaf0,#f7e3e4)}
+#sPara{font:600 46px 'Dancing Script',cursive;color:#8c3f55;margin:0;overflow-wrap:anywhere}
+.toca{color:#8c3f55;font:italic 15px 'Noto Serif',serif}
+#abrir{background:none;margin:14px 0}
+.solapa{transform-origin:0 56px;transition:transform .7s ease}
+.sello,.papelito{transition:.6s}
+.atras{transform-origin:0 56px;transform:scaleY(0)}
+.abierto .solapa{transform:scaleY(0);transition:transform .35s ease-in}
+.abierto .atras{transform:scaleY(-.45);transition:transform .35s ease-out .35s}
+.abierto .sello{opacity:0}
+.abierto .papelito{transform:translateY(-45px);transition-delay:.7s}
+#hoja{border:1px solid #e59bb0;outline:6px solid #fffdf2}
+@media(prefers-reduced-motion:reduce){.abierto .solapa,.abierto .atras,.solapa,.sello,.papelito{transition:none}}
+#abrir[hidden]{display:none}
+#dentro:not([hidden]){animation:sube .7s ease}
+#hoja{max-height:65vh;overflow:auto;margin-top:14px}
+@keyframes sube{from{opacity:0;transform:translateY(40px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){#dentro:not([hidden]){animation:none}}
+</style>
+</head>
+<body>
+<div id="sobre" hidden><div>
+  <p id="sPara"></p><p class="toca" id="sDe"></p>
+  <button id="abrir" aria-label="Abrir el sobre"><svg viewBox="0 0 320 260"><rect x="14" y="56" width="292" height="190" rx="10" fill="var(--s2)"/><path class="atras" d="M14 56H306L178 164Q160 178 142 164Z" fill="var(--s2)"/><rect class="papelito" x="34" y="70" width="252" height="150" rx="4" fill="#fffdf2"/><path d="M14 56L160 164L306 56V236Q306 246 296 246H24Q14 246 14 236Z" fill="var(--s1)"/><path d="M16 244L128 140Q160 116 192 140L304 244Z" fill="#fff" opacity=".35"/><circle cx="100" cy="232" r="2" fill="#fff"/><circle cx="114" cy="232" r="2" fill="#fff"/><circle cx="128" cy="232" r="2" fill="#fff"/><circle cx="142" cy="232" r="2" fill="#fff"/><circle cx="156" cy="232" r="2" fill="#fff"/><circle cx="170" cy="232" r="2" fill="#fff"/><circle cx="184" cy="232" r="2" fill="#fff"/><circle cx="198" cy="232" r="2" fill="#fff"/><circle cx="212" cy="232" r="2" fill="#fff"/><circle cx="226" cy="232" r="2" fill="#fff"/><circle cx="240" cy="232" r="2" fill="#fff"/><circle cx="254" cy="232" r="2" fill="#fff"/><circle cx="268" cy="232" r="2" fill="#fff"/><circle cx="282" cy="232" r="2" fill="#fff"/><g class="solapa"><path d="M14 56H306L178 164Q160 178 142 164Z" fill="var(--s1)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g><g class="sello"><circle cx="160" cy="168" r="27" fill="var(--sello)"/><circle cx="160" cy="168" r="20" fill="none" stroke="#fff6" stroke-width="2"/><path d="M160 181C138 166 148 151 160 162C172 151 182 166 160 181Z" fill="#ffd9e2"/></g><ellipse transform="translate(38 205) rotate(-50)" rx="16" ry="6" fill="#93ab80"/><ellipse transform="translate(62 226) rotate(10)" rx="16" ry="6" fill="#93ab80"/><ellipse transform="translate(280 62) rotate(-35)" rx="16" ry="6" fill="#93ab80"/><g transform="translate(36 230) scale(1.3)"><g fill="var(--flor)" stroke="#fff"><ellipse cy="-9" rx="6" ry="9" transform="rotate(0)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="5" fill="#c9661f"/></g><g transform="translate(66 210) scale(0.8)"><g fill="#ffd7a8" stroke="#fff"><ellipse cy="-9" rx="6" ry="9" transform="rotate(0)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="5" fill="#c9661f"/></g><g transform="translate(22 203) scale(0.7)"><g fill="#f7b77a" stroke="#fff"><ellipse cy="-9" rx="6" ry="9" transform="rotate(0)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="5" fill="#c9661f"/></g><g transform="translate(294 48) scale(1)"><g fill="var(--flor)" stroke="#fff"><ellipse cy="-9" rx="6" ry="9" transform="rotate(0)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="5" fill="#c9661f"/></g><g transform="translate(270 38) scale(0.6)"><g fill="#ffd7a8" stroke="#fff"><ellipse cy="-9" rx="6" ry="9" transform="rotate(0)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="5" fill="#c9661f"/></g></svg></button>
+  <p class="toca" id="toca">Toca el sello para abrir</p>
+  <div id="dentro" hidden><div id="hoja"></div><button class="lleno" id="seguir">Ver mi mixtape</button></div>
+</div></div>
+<main>
+  <div class="de" id="vPara"></div>
+  <h1 id="vTitulo"></h1>
+  <div id="cassette"></div>
+  <p id="contador" hidden></p>
+  <ol id="lista"></ol>
+  <p id="aviso" role="status"></p>
+  <div id="video"><div id="yt"></div></div>
+  <div class="nota" id="vNota"></div>
+
+  <button id="corazon" aria-label="Ver fotos para raspar" hidden>♥</button>
+  <dialog id="album"><div id="fotos"></div><button id="otra">Otra foto</button><form method="dialog" style="display:inline"><button>Cerrar</button></form></dialog>
+
+  <section id="editor">
+    <h2 class="serif">Arma tu mixtape</h2>
+    <p>Elige un estilo y cámbialo a tu gusto</p>
+    <div class="temas" id="temas"></div>
+    <div class="dos"><label>Casete<input type="color" data-k="carcasa"></label><label>Papel<input type="color" data-k="papel"></label><label>Ruedas<input type="color" data-k="ruedas"></label><label>Dibujos<input type="color" data-k="dibujo"></label></div>
+    <div class="dos"><label>Diseño<select data-k="diseno"><option value="flores">Flores</option><option value="margaritas">Margaritas</option><option value="corazones">Corazones</option><option value="estrellas">Destellos</option><option value="monos">Moños</option><option value="cerezas">Cerezas</option><option value="mariposas">Mariposas</option><option value="lunares">Lunares</option><option value="rayas">Rayas</option><option value="foto">Mi imagen</option><option value="liso">Liso</option></select></label><label>Sticker (un emoji)<input data-k="sticker"></label></div>
+    <label>Para<input data-k="para"></label>
+    <label>De<input data-k="de"></label>
+    <label>Título<input data-k="titulo"></label>
+    <label>Nota<textarea data-k="nota" rows="3"></textarea></label>
+    <label>Fotos para raspar (hasta 6)<input type="file" accept="image/*" multiple id="fFotos"></label>
+    <button id="borrar">Quitar fotos para raspar</button>
+    <label>Tu imagen para el casete (foto o dibujo)<input type="file" accept="image/*" id="fCasete"></label>
+    <label><input type="checkbox" id="conSobre" style="width:auto"> Entregar en un sobre (opcional)</label>
+    <label>Carta dentro del sobre (opcional)<textarea data-k="carta" rows="5"></textarea></label>
+    <div class="dos"><label>Sobre<input type="color" data-k="cSobre"></label><label>Flores<input type="color" data-k="cFlor"></label><label>Sello<input type="color" data-k="cSello"></label></div>
+    <button id="probar">Probar sobre</button>
+    <label>Contador: juntos desde (opcional)<input type="date" data-k="desde"></label>
+    <div id="campos"></div>
+    <div class="acciones">
+      <button id="mas">Agregar canción</button>
+      <button class="lleno" id="copiar">Copiar enlace (sin fotos)</button>
+      <button class="lleno" id="bajar">Descargar regalo con fotos</button>
+    </div>
+    <label id="cajaEnlace" hidden>Tu enlace<input id="enlace" readonly></label>
+  </section>
+</main>
+
+<script>
+const FUENTE=document.documentElement.outerHTML, FIJO=/*REGALO*/null;
+const $=s=>document.querySelector(s);
+let d={para:'Belo',de:'Mar',titulo:'para ti<3',nota:'Estás en cada canción.',carcasa:'#bcc6dd',papel:'#f8f4e0',ruedas:'#c9b8d8',dibujo:'#8496c4',diseno:'flores',fotos:[],sobre:false,carta:'',desde:'',cSobre:'#f3c3d0',cFlor:'#f2a25c',cSello:'#9d3f5a',sticker:'🌿',canciones:[{url:'',nombre:'',artista:'',ini:'0:00',fin:'0:30'}]};
+const base={...d};
+let regalo=false, player, listo=false, actual=-1;
+
+// El mixtape viaja dentro del enlace (después del #)
+if(FIJO){d=FIJO;regalo=true;$('#editor').hidden=true}
+else if(location.hash.length>1){
+  try{
+    d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1)),c=>c.charCodeAt(0))));
+    regalo=true; $('#editor').hidden=true;
+  }catch(e){$('#aviso').textContent='El enlace está incompleto. Pide que te lo envíen otra vez.'}
+}else{
+  try{d=JSON.parse(localStorage.getItem('mixtape'))||d}catch(e){}
+}
+
+d={...base,...d};
+
+const color=k=>/^#[0-9a-f]{6}$/i.test(d[k])?d[k]:base[k];
+const limpio=t=>String(t).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
+function casete(){
+  const c=color('carcasa'),p=color('papel'),r=color('ruedas'),m=color('dibujo');
+  const corazon=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 6C-12-2-6-12 0-5C6-12 12-2 0 6Z" fill="${m}"/>`;
+  const brillo=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" fill="${m}"/>`;
+  const petalos=n=>Array.from({length:n},(_,i)=>`<ellipse cx="17" cy="11" rx="3" ry="6" transform="rotate(${i*360/n} 17 18)" fill="#fff" stroke="${m}"/>`).join('');
+  const motivo={
+    flores:`<path d="M14 18v13m0-4l-6-4m6 6l6-5" stroke="#8a9a6b" stroke-width="1.5" fill="none"/><g fill="${m}"><circle cx="14" cy="8" r="4"/><circle cx="9" cy="12" r="4"/><circle cx="19" cy="12" r="4"/><circle cx="11" cy="17" r="4"/><circle cx="17" cy="17" r="4"/></g><circle cx="14" cy="13" r="3" fill="#f3d57a"/>`,
+    margaritas:petalos(8)+`<circle cx="17" cy="18" r="4" fill="#f3c74f"/>`,
+    corazones:corazon(10,11,1)+corazon(27,28,.6),
+    estrellas:brillo(11,12,1)+brillo(27,27,.55)+`<circle cx="27" cy="8" r="1.5" fill="${m}"/><circle cx="8" cy="30" r="1.5" fill="${m}"/>`,
+    monos:`<g fill="${m}"><path d="M17 15L6 9v12zM17 15l11-6v12z"/><path d="M15 17l-5 12 5-2 2-9 2 9 5 2-5-12z"/><circle cx="17" cy="15" r="3" stroke="#fff"/></g>`,
+    cerezas:`<path d="M10 23Q13 10 22 5Q22 16 25 24" fill="none" stroke="#6f8f55" stroke-width="1.5"/><path d="M22 5q8-3 9 4q-7 3-9-4" fill="#8fb06f"/><g fill="#c8405a"><circle cx="10" cy="25" r="5"/><circle cx="25" cy="26" r="5"/></g>`,
+    mariposas:`<g fill="${m}"><ellipse cx="11" cy="14" rx="7" ry="5" transform="rotate(30 11 14)"/><ellipse cx="23" cy="14" rx="7" ry="5" transform="rotate(-30 23 14)"/><ellipse cx="13" cy="22" rx="4" ry="4"/><ellipse cx="21" cy="22" rx="4" ry="4"/></g><path d="M17 12v13M17 13l-4-6M17 13l4-6" stroke="#4a3b52" fill="none"/>`,
+    lunares:`<circle cx="9" cy="9" r="5" fill="${m}"/><circle cx="26" cy="27" r="5" fill="${m}"/>`,
+    rayas:`<rect width="12" height="36" fill="${m}" opacity=".5"/>`
+  }[d.diseno]||'';
+  const imagen=d.diseno==='foto'&&/^data:image\/jpeg;base64,[\w+\/=]+$/.test(d.foto||'')?`<clipPath id="cp"><path d="M34 20H306L320 36V158Q320 166 312 166H28Q20 166 20 158V36Z"/></clipPath><image href="${d.foto}" x="20" y="20" width="300" height="146" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp)"/>`:'';
+  const tornillo=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#c9b27c" stroke="#7d6a43"/><path d="M${x-4} ${y}h8M${x} ${y-4}v8" stroke="#6b5933" stroke-width="1.8"/>`;
+  const rueda=x=>`<circle cx="${x}" cy="105" r="23" fill="${p}"/><g class="rueda"><circle cx="${x}" cy="105" r="18" fill="none" stroke="${r}" stroke-width="7"/><circle cx="${x}" cy="105" r="13" fill="none" stroke="#0006" stroke-width="5" stroke-dasharray="4 9.6"/></g>`;
+  const titulo=limpio(d.titulo);
+  $('#cassette').innerHTML=`<svg viewBox="0 0 340 220" role="img" aria-label="Casete ${titulo}">
+  <defs><pattern id="pat" width="34" height="36" patternUnits="userSpaceOnUse" x="6" y="2">${motivo}</pattern></defs>
+  <rect x="2" y="2" width="336" height="216" rx="14" fill="${c}" stroke="#0003" stroke-width="2"/>
+  <path d="M34 20H306L320 36V158Q320 166 312 166H28Q20 166 20 158V36Z" fill="${p}"/>
+  <path d="M34 20H306L320 36V158Q320 166 312 166H28Q20 166 20 158V36Z" fill="url(#pat)"/>
+  ${imagen}
+  <rect x="62" y="34" width="216" height="32" rx="14" fill="${p}" stroke="${r}"/>
+  <text x="170" y="56" text-anchor="middle" font-family="'Noto Serif',serif" font-style="italic" font-size="17" fill="#1f322c" ${d.titulo.length>22?'textLength="196" lengthAdjust="spacingAndGlyphs"':''}>${titulo}</text>
+  <rect x="62" y="75" width="216" height="60" rx="30" fill="${r}" stroke="#0003"/>
+  <rect x="128" y="86" width="84" height="38" rx="4" fill="${p}"/>
+  <path d="M128 86h24q14 19 0 38h-24zM212 86h-24q-14 19 0 38h24z" fill="#5b463f"/>
+  ${rueda(96)}${rueda(244)}
+  <path d="M75 218L88 175H252L265 218Z" fill="#fff" opacity=".3" stroke="#0003"/>
+  <g fill="#3d2a48"><circle cx="105" cy="204" r="7"/><circle cx="235" cy="204" r="7"/><rect x="129" y="192" width="11" height="11" rx="3"/><rect x="200" y="192" width="11" height="11" rx="3"/></g>
+  ${[[14,14],[326,14],[14,205],[326,205],[170,188]].map(q=>tornillo(...q)).join('')}
+  <text x="170" y="163" text-anchor="middle" font-size="30">${limpio([...d.sticker].slice(0,4).join(''))}</text></svg>`;
+}
+
+const idVideo=u=>(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+const seg=t=>String(t).split(':').reduce((a,x)=>a*60+(+x||0),0);
+function el(tag,clase,texto){const e=document.createElement(tag);if(clase)e.className=clase;if(texto!==undefined)e.textContent=texto;return e}
+
+function pintar(){
+  $('#vPara').textContent='Para '+d.para+', de '+d.de;
+  $('#vTitulo').textContent=d.titulo;
+  casete();
+  const dias=d.desde?Math.round((new Date().setHours(0,0,0,0)-new Date(d.desde+'T00:00'))/864e5):-1;
+  $('#contador').hidden=!(dias>=0);
+  $('#contador').textContent='Llevamos '+dias+(dias===1?' día':' días')+' juntos ♥';
+  $('#corazon').hidden=!d.fotos.length;
+  $('#vNota').textContent=d.nota; $('#vNota').hidden=!d.nota;
+  $('#lista').replaceChildren(...d.canciones.map((c,i)=>{
+    const li=el('li'),t=el('div','t',c.nombre||'Canción sin nombre');
+    t.append(el('small','',c.artista+' ('+c.ini+' a '+c.fin+')'));
+    const b=el('button','play'+(i===actual?' lleno':''),i===actual?'❚❚':'▶');
+    b.setAttribute('aria-label',(i===actual?'Pausar ':'Reproducir ')+c.nombre);
+    b.onclick=()=>tocar(i);
+    if(i===actual&&c.dedica)t.append(el('span','dedica',c.dedica));
+    li.append(el('span','n',String(i+1).padStart(2,'0')),t,b);
+    return li;
+  }));
+  $('#cassette').classList.toggle('on',actual>=0);
+}
+
+function tocar(i){
+  const c=d.canciones[i],id=idVideo(c.url),a=$('#aviso');
+  a.textContent='';
+  if(i===actual){player.pauseVideo();actual=-1;return pintar()}
+  if(!id)return a.textContent='Falta un enlace de YouTube válido en esta canción.';
+  if(seg(c.fin)<=seg(c.ini))return a.textContent='El final debe ser después del inicio.';
+  if(!listo)return a.textContent='El reproductor está cargando. Toca otra vez en unos segundos.';
+  actual=i;
+  player.loadVideoById({videoId:id,startSeconds:seg(c.ini),endSeconds:seg(c.fin)});
+  pintar();
+}
+
+function parar(){if(actual>=0){actual=-1;pintar()}}
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('yt',{playerVars:{playsinline:1,rel:0},events:{
+    onReady:()=>listo=true,
+    onStateChange:e=>{if(e.data===0)parar()},
+    onError:()=>{parar();$('#aviso').textContent='Ese video no se puede reproducir aquí. Prueba con otra versión de la canción.'}
+  }});
+};
+// Respaldo: corta en el segundo exacto
+setInterval(()=>{
+  if(actual>=0&&player.getPlayerState()===1&&player.getCurrentTime()>=seg(d.canciones[actual].fin)){player.pauseVideo();parar()}
+},250);
+
+function guardar(){try{localStorage.setItem('mixtape',JSON.stringify(d))}catch(e){$('#aviso').textContent='No se pudo guardar aquí. Descarga tu regalo antes de cerrar.'}$('#cajaEnlace').hidden=true;pintar()}
+
+function campos(){
+  $('#campos').replaceChildren(...d.canciones.map((c,i)=>{
+    const f=el('fieldset');f.append(el('legend','','Canción '+(i+1)));
+    const fila=el('div','dos');
+    [['url','Enlace de YouTube'],['nombre','Nombre'],['artista','Artista'],['ini','Desde (min:seg)'],['fin','Hasta (min:seg)'],['dedica','Dedicatoria (opcional)']].forEach(([k,txt])=>{
+      const l=el('label','',txt),n=el('input');n.value=c[k]||'';
+      n.oninput=()=>{c[k]=n.value;if(actual===i){player.pauseVideo();actual=-1}guardar()};
+      l.append(n);(k==='ini'||k==='fin'?fila:f).append(l);
+    });
+    const q=el('button','','Quitar canción');
+    q.onclick=()=>{if(actual>=0)player.pauseVideo();actual=-1;d.canciones.splice(i,1);campos();guardar()};
+    f.append(fila,q);return f;
+  }));
+}
+
+document.querySelectorAll('[data-k]').forEach(n=>{n.value=d[n.dataset.k];n.oninput=()=>{d[n.dataset.k]=n.value;guardar()}});
+$('#mas').onclick=()=>{d.canciones.push({url:'',nombre:'',artista:'',ini:'0:00',fin:'0:30'});campos();guardar()};
+$('#copiar').onclick=async()=>{
+  const bytes=new TextEncoder().encode(JSON.stringify({...d,foto:'',fotos:[]}));
+  const url=location.href.split('#')[0]+'#'+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+  $('#enlace').value=url;$('#cajaEnlace').hidden=false;$('#enlace').select();
+  try{await navigator.clipboard.writeText(url);$('#aviso').textContent='Enlace copiado.'}
+  catch(e){$('#aviso').textContent='Copia el enlace de abajo.'}
+};
+
+[['Lavanda','#bcc6dd','#f8f4e0','#c9b8d8','#8496c4','flores','🌿'],['Rosa','#f0bccb','#fff3f1','#e694ad','#d9577c','corazones','🎀'],['Noche','#2f3b66','#fdf6d8','#8f9bd0','#d8ae3c','estrellas','🌙'],['Menta','#a9d3c1','#f7faef','#f3c6a5','#6fae93','lunares','🍓'],['Retro','#d9774f','#f6e7c4','#e8b64c','#3f7f7a','rayas','📼']].forEach(([n,...v])=>{
+  const b=el('button','',n);
+  b.onclick=()=>{['carcasa','papel','ruedas','dibujo','diseno','sticker'].forEach((k,i)=>{d[k]=v[i];$(`[data-k=${k}]`).value=v[i]});guardar()};
+  $('#temas').append(b);
+});
+async function achicar(archivo){
+  const im=await createImageBitmap(archivo),k=Math.min(1,900/Math.max(im.width,im.height)),c=el('canvas');
+  c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.75);
+}
+const fallo=()=>$('#aviso').textContent='No pude abrir esa imagen. Prueba con una JPG o PNG.';
+$('#fCasete').onchange=async e=>{if(!e.target.files[0])return;try{d.foto=await achicar(e.target.files[0]);d.diseno='foto';$('[data-k=diseno]').value='foto';guardar()}catch(x){fallo()}};
+$('#fFotos').onchange=async e=>{try{for(const f of [...e.target.files].slice(0,6-d.fotos.length))d.fotos.push(await achicar(f));guardar();$('#aviso').textContent=d.fotos.length+' fotos listas. Toca el corazón para probar.'}catch(x){fallo()}};
+$('#borrar').onclick=()=>{d.fotos=[];$('#fFotos').value='';guardar()};
+
+let cual=0;
+function verFoto(){
+  $('#fotos').replaceChildren(el('p','serif','Raspa para descubrir'),...[d.fotos[cual]].map(src=>{
+    const caja=el('div','raspa'),im=el('img'),c=el('canvas'),x=c.getContext('2d');
+    im.src=src;im.alt='Foto sorpresa';c.width=400;c.height=500;
+    x.fillStyle='#c9b8d8';x.fillRect(0,0,400,500);
+    x.fillStyle='#fff';x.font='50px serif';x.textAlign='center';x.fillText('♥ ráspame ♥',200,265);
+    x.globalCompositeOperation='destination-out';
+    const raspar=e=>{const r=c.getBoundingClientRect();x.beginPath();x.arc((e.clientX-r.left)*400/r.width,(e.clientY-r.top)*500/r.height,32,0,7);x.fill()};
+    c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);raspar(e)};
+    c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))raspar(e)};
+    caja.append(im,c);return caja;
+  }));
+  $('#otra').hidden=d.fotos.length<2;
+}
+$('#corazon').onclick=()=>{cual=0;verFoto();$('#album').showModal()};
+$('#otra').onclick=()=>{cual=(cual+1)%d.fotos.length;verFoto()};
+
+$('#bajar').onclick=()=>{
+  const datos=JSON.stringify(d).replace(/</g,'\\u003c');
+  const html='<!doctype html>'+FUENTE.replace('/*REGALO*/'+'null',()=>datos)+'<script src="https://www.youtube.com/iframe_api"><\/script></body></html>';
+  const a=el('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';a.click();
+};
+
+function verSobre(){
+  [['--s1','cSobre'],['--flor','cFlor'],['--sello','cSello']].forEach(([v,k])=>$('#sobre').style.setProperty(v,color(k)));
+  $('#sPara').textContent='Para '+d.para;$('#sDe').textContent='con amor, '+d.de;
+  $('#hoja').textContent=d.carta;$('#abrir').classList.remove('abierto');
+  $('#abrir').hidden=$('#toca').hidden=false;$('#dentro').hidden=true;$('#sobre').hidden=false;
+}
+const cerrarSobre=()=>$('#sobre').hidden=true;
+$('#abrir').onclick=()=>{
+  $('#abrir').classList.add('abierto');$('#toca').hidden=true;
+  setTimeout(()=>{if(!d.carta.trim())return cerrarSobre();$('#abrir').hidden=true;$('#dentro').hidden=false},1500);
+};
+$('#seguir').onclick=cerrarSobre;
+$('#probar').onclick=verSobre;
+$('#conSobre').checked=d.sobre;
+$('#conSobre').onchange=e=>{d.sobre=e.target.checked;guardar()};
+if(regalo&&d.sobre)verSobre();
+
+if(!regalo)campos();
+pintar();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
